@@ -695,7 +695,7 @@ install_dynamic_runner() {
     else
         echo "📥 正在下载动态 IP 检测脚本..."
         curl -fsSL \
-            https://raw.githubusercontent.com/slobys/SSL-Renewal/main/dynamic_ip_cert.sh \
+            https://raw.githubusercontent.com/yutongli895-tech/SSL-Renewal/main/dynamic_ip_cert.sh \
             -o "$DYNAMIC_RUNNER"
         chmod 700 "$DYNAMIC_RUNNER"
     fi
@@ -1007,7 +1007,7 @@ update_script() (
     trap 'rm -f -- "$downloaded"' EXIT
     trap 'exit 130' INT
     trap 'exit 143' TERM
-    curl -fsSL https://raw.githubusercontent.com/slobys/SSL-Renewal/main/acme.sh -o "$downloaded"
+    curl -fsSL https://raw.githubusercontent.com/yutongli895-tech/SSL-Renewal/main/acme.sh -o "$downloaded"
     bash -n "$downloaded"
     bash "$downloaded"
 )
@@ -1016,7 +1016,7 @@ manage_openwrt_local() {
     if [ ! -f /etc/openwrt_release ]; then
         echo "第 3 项需要直接在 OpenWrt 软路由上运行，不再由云服务器代办。"
         echo "请在软路由 SSH 终端执行："
-        echo "bash <(curl -fsSL https://raw.githubusercontent.com/slobys/SSL-Renewal/main/acme.sh)"
+        echo "bash <(curl -fsSL https://raw.githubusercontent.com/yutongli895-tech/SSL-Renewal/main/acme.sh)"
         echo "不会安装远程组件、连接其他设备或修改本机网络。"
         pause_menu || true
         return 0
