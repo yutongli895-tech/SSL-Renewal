@@ -585,7 +585,7 @@ select_existing_certificate_action() {
 
 issue_static_certificate() {
     local issue_args
-    issue_args=(--issue -d "$IDENTIFIER" --server "$CA_SERVER" --keylength ec-256)
+    issue_args=(--issue -d "$IDENTIFIER" --server "$CA_SERVER" --keylength ec-384)
     [ "$FORCE_FRESH_ISSUE" != 1 ] || issue_args+=(--force)
 
     if [ "$CERT_KIND" = "ip" ]; then
